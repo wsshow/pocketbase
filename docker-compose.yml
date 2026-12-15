@@ -1,0 +1,10 @@
+services:
+  pocketbase:
+    image: fkteams/pocketbase:${PB_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PB_PORT:-8090}:8090"
+    volumes:
+      - pb_data:/pb/pb_data
+volumes:
+  pb_data:
