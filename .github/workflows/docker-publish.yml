@@ -46,29 +46,33 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 scripts/release.py sync
 
-      - name: Check Docker Hub configuration
+      - name: Validate credentials and sign in to Docker Hub
         id: hub
         if: env.DRY_RUN != 'true' && steps.plan.outputs.pending == 'true'
         env:
           USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        shell: python
         run: |
-          if [[ -z "$USERNAME" || -z "$TOKEN" ]]; then
-            echo '::warning::Set DOCKERHUB_USERNAME and DOCKERHUB_TOKEN in Actions secrets before publishing.'
-            if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then exit 1; fi
-          elif [[ "$USERNAME" =~ [[:space:]@/:] || "$TOKEN" =~ [[:space:]] ]]; then
-            echo '::error::Use a Docker ID and a raw access token. Check the secrets for spaces or newlines.'
-            exit 1
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
+          import os
+          import subprocess
+          import sys
 
-      - name: Sign in to Docker Hub
-        if: steps.hub.outputs.ready == 'true'
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          username = os.environ.pop("USERNAME").strip()
+          token = os.environ.pop("TOKEN").strip()
+          if not username or not token:
+              print("::warning::Set DOCKERHUB_USERNAME and DOCKERHUB_TOKEN in Actions secrets.")
+              sys.exit(1 if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" else 0)
+          if any(c.isspace() or c in "@/:" for c in username):
+              sys.exit("::error::DOCKERHUB_USERNAME must be a Docker ID without an email domain, spaces or repository path.")
+          if any(c.isspace() for c in token):
+              sys.exit("::error::DOCKERHUB_TOKEN contains whitespace. Only paste the raw access token.")
+          result = subprocess.run(["docker", "login", "--username", username, "--password-stdin"],
+                                  input=token, text=True, capture_output=True)
+          if result.returncode:
+              sys.exit("::error::Docker Hub login failed. Verify the Docker ID and token belong to the same account.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("ready=true", file=out)
 
       - name: Enable ARM64 emulation
         if: env.DRY_RUN == 'true' || steps.hub.outputs.ready == 'true'
@@ -89,6 +93,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/release.py publish
+
+      - name: Sign out of Docker Hub
+        if: always() && steps.hub.outputs.ready == 'true'
+        run: docker logout
 
       - name: Record a successful upstream check after 45 days without commits
         if: always() && !cancelled() && env.DRY_RUN != 'true' && steps.plan.outcome == 'success'
