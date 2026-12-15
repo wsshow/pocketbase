@@ -4,7 +4,7 @@
 
 [Docker Hub](https://hub.docker.com/r/fkteams/pocketbase) · [更新日志](CHANGELOG.md) · [GitHub Releases](https://github.com/wsshow/pocketbase/releases) · [构建记录](https://github.com/wsshow/pocketbase/actions/workflows/docker-publish.yml)
 
-最近发布的镜像版本为 <!-- version -->等待首次发布<!-- /version -->。
+镜像版本　<!-- version -->等待首次发布<!-- /version -->
 
 ## 运行
 
@@ -31,7 +31,7 @@ Compose 默认只监听本机的 8090 端口。可在 `.env` 中设置 `PB_PORT`
 
 [GitHub Actions](.github/workflows/docker-publish.yml) 每小时第 17 分钟读取[官方稳定版订阅源](https://ganigeorgiev.com/meta/pocketbase/pocketbase/releases.atom?channel=default)。首次只发布最新稳定版，此后按版本顺序补发订阅源中比本仓库记录更新的版本。订阅源通常只保留最近 5 条，长时间停用可能遗漏历史版本。
 
-- 目标仓库为 `fkteams/pocketbase`。在 [Actions Secrets](https://github.com/wsshow/pocketbase/settings/secrets/actions) 设置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN`。登录账号需有目标仓库的读写权限。
+- 目标仓库为 `fkteams/pocketbase`。在 [Actions Secrets](https://github.com/wsshow/pocketbase/settings/secrets/actions) 设置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN`。登录账号需有目标仓库的读写权限。使用[个人令牌](https://docs.docker.com/security/access-tokens/)时填写签发该令牌的 Docker ID 和令牌原文。使用组织令牌时填写对应的组织名称和令牌原文。
 - 工作流需要允许内置 `GITHUB_TOKEN` 写入 `main`、创建标签和发布 Release。手动运行时默认勾选 `dry_run`，只构建和测试。取消勾选可执行正式发布。
 - 验证固定版本和两个浮动标签的镜像索引后，工作流才会提交 README 和更新日志，再创建 Git 标签与 GitHub Release。中断后可重新运行。遇到未标明本仓库来源的镜像会停止，避免覆盖。
 - 若 45 天没有新提交，下一次成功读取上游版本后会把检查日期和上游版本写入 `.github/status.json` 并提交。若定时任务已被停用，需在 Actions 页面重新启用。

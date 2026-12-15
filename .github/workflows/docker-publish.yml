@@ -56,9 +56,19 @@ jobs:
           if [[ -z "$USERNAME" || -z "$TOKEN" ]]; then
             echo '::warning::Set DOCKERHUB_USERNAME and DOCKERHUB_TOKEN in Actions secrets before publishing.'
             if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then exit 1; fi
+          elif [[ "$USERNAME" =~ [[:space:]@/:] || "$TOKEN" =~ [[:space:]] ]]; then
+            echo '::error::Use a Docker ID and a raw access token. Check the secrets for spaces or newlines.'
+            exit 1
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Sign in to Docker Hub
+        if: steps.hub.outputs.ready == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Enable ARM64 emulation
         if: env.DRY_RUN == 'true' || steps.hub.outputs.ready == 'true'
@@ -73,13 +83,6 @@ jobs:
       - name: Test latest stable release without publishing
         if: env.DRY_RUN == 'true'
         run: python3 scripts/release.py test
-
-      - name: Sign in to Docker Hub
-        if: steps.hub.outputs.ready == 'true'
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Publish images, changelog, tags and releases
         if: steps.hub.outputs.ready == 'true'
