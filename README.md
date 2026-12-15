@@ -4,7 +4,7 @@
 
 [Docker Hub](https://hub.docker.com/r/fkteams/pocketbase) · [更新日志](CHANGELOG.md) · [GitHub Releases](https://github.com/wsshow/pocketbase/releases) · [构建记录](https://github.com/wsshow/pocketbase/actions/workflows/docker-publish.yml)
 
-镜像版本　<!-- version -->等待首次发布<!-- /version -->
+镜像版本　<!-- version -->`0.43.1`<!-- /version -->
 
 ## 运行
 
