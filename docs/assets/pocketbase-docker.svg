@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>PocketBase Docker</title>
+  <defs>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="#6be9da"/>
+      <stop offset="1" stop-color="#2897fa"/>
+    </linearGradient>
+    <linearGradient id="front" x2=".3" y2="1">
+      <stop stop-color="#279eff"/>
+      <stop offset="1" stop-color="#1461db"/>
+    </linearGradient>
+  </defs>
+  <path fill="#14419e" d="M6 39h88v34q0 4-4 6L54 96q-4 2-8 0L10 79q-4-2-4-6Z"/>
+  <path fill="url(#front)" d="M6 39 50 59v38q-2 0-4-1L10 79q-4-2-4-6Z"/>
+  <path fill="url(#rim)" d="m9 35 37-17q4-2 8 0l37 17q7 4 0 8L54 60q-4 2-8 0L9 43q-7-4 0-8Z"/>
+  <path fill="#155393" d="M15 38 50 22l35 16-35 16Z"/>
+  <g stroke-linecap="round" stroke-width="4">
+    <path stroke="#78daff" d="M16 55v15m10-10v15m10-10v15"/>
+    <path stroke="#3d86ec" d="M64 65v15m10-20v15m10-25v15"/>
+  </g>
+  <path fill="#ebfcff" d="M25 16a25 11 0 0 1 50 0v23a25 11 0 0 1-50 0Z"/>
+  <g stroke="#116b9b" stroke-width="3">
+    <path d="M25 16a25 11 0 0 0 50 0M25 27a25 11 0 0 0 50 0"/>
+  </g>
+  <ellipse cx="50" cy="15" rx="25" ry="11" fill="#8df5e7" stroke="#ecfdff" stroke-width="3"/>
+  <ellipse cx="50" cy="15" rx="10" ry="4" fill="#1a9cba"/>
+</svg>

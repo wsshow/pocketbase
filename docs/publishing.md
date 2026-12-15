@@ -12,12 +12,12 @@
 
 - 目标仓库为 `fkteams/pocketbase`。在 [Actions Secrets](https://github.com/wsshow/pocketbase/settings/secrets/actions) 设置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN`。登录账号需有目标仓库的读写权限。使用[个人令牌](https://docs.docker.com/security/access-tokens/)时填写签发该令牌的 Docker ID 和令牌原文。使用组织令牌时填写对应的组织名称和令牌原文。
 - 工作流需要允许内置 `GITHUB_TOKEN` 写入 `main`、创建标签和发布 Release。手动运行时默认勾选 `dry_run`，只构建和测试。取消勾选可执行正式发布。
-- 验证固定版本和两个浮动标签的镜像索引后，工作流才会提交 README 和更新日志，再创建 Git 标签与 GitHub Release。中断后可重新运行。遇到未标明本仓库来源的镜像会停止，避免覆盖。
+- 验证固定版本和两个浮动标签的镜像索引后，工作流才会提交更新日志，再创建 Git 标签与 GitHub Release。中断后可重新运行。遇到未标明本仓库来源的镜像会停止，避免覆盖。
 - 若 45 天没有新提交，下一次成功读取上游版本后会把检查日期和上游版本写入 `.github/status.json` 并提交。若定时任务已被停用，需在 Actions 页面重新启用。
 
 ## 修改文档时的注意事项
 
-[发布脚本](../scripts/release.py) 会替换 README 中 `<!-- version -->` 到 `<!-- /version -->` 之间的版本号，并在更新日志的 `<!-- releases -->` 后插入新条目。请保留这些标记，每个标记只出现一次。
+README 的版本徽章通过 Shields.io 读取[最新 GitHub Release](https://github.com/wsshow/pocketbase/releases/latest)，发布后可能因缓存稍晚刷新。[发布脚本](../scripts/release.py) 在更新日志的 `<!-- releases -->` 后插入新条目。请保留这一标记，并确保它只出现一次。
 
 ## 本地验证
 

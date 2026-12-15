@@ -54,17 +54,15 @@ class Releases(unittest.TestCase):
 
     @patch.object(r, "commit")
     def test_notes_and_retry(self, commit):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(r, "CHANGELOG", Path(tmp)/"log"), \
-                patch.object(r, "README", Path(tmp)/"readme"):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(r, "CHANGELOG", Path(tmp) / "log"):
             r.CHANGELOG.write_text(r.MARKER)
-            r.README.write_text("<!-- version -->pending<!-- /version -->")
             r.record("0.43.0", [], "old")
             r.record("0.43.1", ["Fixed a bug"], "sha256:test")
             version, notes = r.latest_entry(r.CHANGELOG.read_text())
             self.assertEqual(version, "0.43.1")
             self.assertIn("Fixed a bug", notes)
             self.assertNotIn("0.43.0", notes)
-            self.assertIn(version, r.README.read_text())
+            commit.assert_called_with("release: PocketBase v0.43.1", r.CHANGELOG)
             with patch.object(r, "output", side_effect=["v0.43.0", "hash", "v0.43.1"]), \
                     patch.object(subprocess, "run") as run:
                 r.sync_release()

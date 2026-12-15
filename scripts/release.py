@@ -19,7 +19,6 @@ SOURCE = "https://github.com/wsshow/pocketbase"
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 ARCHES = ("amd64", "arm64")
 CHANGELOG = Path("CHANGELOG.md")
-README = Path("README.md")
 STATUS = Path(".github/status.json")
 MARKER = "<!-- releases -->"
 
@@ -186,13 +185,8 @@ def record(version, bullets, digest):
         body += "\n\n上游更新摘录（最多 5 条）\n\n" + "\n".join(f"    - {b}" for b in bullets)
     date = dt.datetime.now(dt.timezone.utc).date()
     entry = f"## v{version} — {date}\n\n{body}"
-    updated, count = re.subn(r"<!-- version -->.*?<!-- /version -->",
-                             f"<!-- version -->`{version}`<!-- /version -->", README.read_text())
-    if count != 1:
-        raise ValueError("Missing README version marker")
-    README.write_text(updated)
     CHANGELOG.write_text(log.replace(MARKER, MARKER + "\n\n" + entry))
-    commit(f"release: PocketBase v{version}", README, CHANGELOG)
+    commit(f"release: PocketBase v{version}", CHANGELOG)
 
 
 def sync_release():
