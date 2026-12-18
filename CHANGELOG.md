@@ -2,6 +2,26 @@
 
 <!-- releases -->
 
+## v0.43.2 — 2026-12-18
+
+[PocketBase v0.43.2 官方发布说明](https://ganigeorgiev.com/pocketbase/pocketbase/releases?filter=tag%3D%27v0.43.2%27)
+
+- 镜像 `fkteams/pocketbase:0.43.2`
+- 平台 `linux/amd64`、`linux/arm64`
+- 镜像索引 `sha256:3d265724736726674fff06d0157e06c518811bafbde3f4c8b7d903f5570f80d2`
+
+```sh
+docker pull fkteams/pocketbase:0.43.2
+```
+
+上游更新摘录（最多 5 条）
+
+    - ⚠️ Fixed security issue related to improper files handling ([#8384](https://ganigeorgiev.com/pocketbase/discussions/8384)).
+    - Changed the default `__pbDBOptimize__` cron to run twice a day instead of once and execute its `PRAGMA optimize` with `0x1fffe` bitmask to enforce checking all tables for analyze.
+    - Allowed superuser clients to target hidden fields in the realtime subscription filter.
+    - Normalized `record.GetUnsavedFiles(fieldName)` to always return an initialized slice for more consistent JSVM APIs.
+    - Bumped `golang.org/x/*` dependencies.
+
 ## v0.43.1 — 2026-12-15
 
 [PocketBase v0.43.1 官方发布说明](https://ganigeorgiev.com/pocketbase/pocketbase/releases?filter=tag%3D%27v0.43.1%27)
