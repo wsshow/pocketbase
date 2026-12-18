@@ -2,6 +2,22 @@
 
 <!-- releases -->
 
+## v0.43.3 — 2026-12-18
+
+[PocketBase v0.43.3 官方发布说明](https://ganigeorgiev.com/pocketbase/pocketbase/releases?filter=tag%3D%27v0.43.3%27)
+
+- 镜像 `fkteams/pocketbase:0.43.3`
+- 平台 `linux/amd64`、`linux/arm64`
+- 镜像索引 `sha256:7acce33d8c922345c043a90314514f32b71f6c27141bbe9925d4d3cf665c4c77`
+
+```sh
+docker pull fkteams/pocketbase:0.43.3
+```
+
+上游更新摘录（最多 5 条）
+
+    - (Regression from v0.43.2) Removed the extra empty dir check for new records as it breaks collections with multiple file fields ([#8384](https://ganigeorgiev.com/pocketbase/discussions/8384#comment-6udxjoj7mqmb6jb)).
+
 ## v0.43.2 — 2026-12-18
 
 [PocketBase v0.43.2 官方发布说明](https://ganigeorgiev.com/pocketbase/pocketbase/releases?filter=tag%3D%27v0.43.2%27)
