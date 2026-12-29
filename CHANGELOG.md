@@ -2,6 +2,26 @@
 
 <!-- releases -->
 
+## v0.44.0 — 2026-12-29
+
+[PocketBase v0.44.0 官方发布说明](https://ganigeorgiev.com/pocketbase/pocketbase/releases?filter=tag%3D%27v0.44.0%27)
+
+- 镜像 `fkteams/pocketbase:0.44.0`
+- 平台 `linux/amd64`、`linux/arm64`
+- 镜像索引 `sha256:841c7a41d7080dca142a9cdbbe1dbf5f89f34853a582f060259627059cc11a7a`
+
+```sh
+docker pull fkteams/pocketbase:0.44.0
+```
+
+上游更新摘录（最多 5 条）
+
+    - Added new system `tokenKeyChanged:true` prop on auth record update to signal clients that the previous tokens were invalidated ([#8392](https://ganigeorgiev.com/pocketbase/discussions/8392)).
+    - Added `inflector.Slugify(str, delimiter)` helper.
+    - Added common string transformation methods under the JSVM `$inflector.*` for consistency with Go:
+    - Normalized OAuth2 providers without an explicit username field to generate one from the user's display name.
+    - Added optional `Sec-Fetch-Site` browser check for the All-in-one OAuth2 flow as an extra protection when supported _(aka. ask the user for confirmation before completing the OAuth2 request if detected that it was initiated from a different host)_.
+
 ## v0.43.3 — 2026-12-18
 
 [PocketBase v0.43.3 官方发布说明](https://ganigeorgiev.com/pocketbase/pocketbase/releases?filter=tag%3D%27v0.43.3%27)
